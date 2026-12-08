@@ -1,0 +1,13 @@
+{
+    "name": "dynamodb_crud",
+    "private": true,
+    "scripts": {
+        "start": "node dist/index.js",
+        "dev": "tsx watch src/index.ts",
+        "build": "tsc"
+    },
+    "dependencies": {
+        "@aws-sdk/client-dynamodb": "^3.1186.0",
+        "@aws-sdk/lib-dynamodb": "^3.1186.0"
+    }
+}
