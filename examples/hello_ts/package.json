@@ -1,0 +1,8 @@
+{
+    "name": "hello_ts",
+    "scripts": {
+        "start": "node dist/index.ts",
+        "dev": "tsx watch src/index.ts",
+        "build": "tsc"
+    }
+}
