@@ -1,16 +1,18 @@
 # Setup
 
-The PostgreSQL example expects a database named `hello-node` and a `users`
-table. PostgreSQL requires quoting database names that contain hyphens. Connect
-to the default `postgres` database and create the example database:
-
 ```sql
+-- psql -U local_dev
+
+-- \l -- list databases
+-- \dt -- list tables
+
+-- Create the database
 CREATE DATABASE "hello-node";
-```
 
-Then connect to it (`psql -U postgres -d hello-node`) and create the table:
+-- switch database
+-- \c hello-node
 
-```sql
+-- Create table
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     name TEXT NOT NULL,
@@ -18,6 +20,3 @@ CREATE TABLE users (
     age INTEGER NOT NULL
 );
 ```
-
-Set `DATABASE_URL` to your PostgreSQL connection string. The default is
-`postgres://postgres:postgres@127.0.0.1:5432/hello-node`.

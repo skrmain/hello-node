@@ -8,19 +8,18 @@ interface User {
     age: number;
 }
 
-const pool = new Pool({
-    connectionString:
-        process.env.DATABASE_URL ??
-        "postgres://postgres:postgres@127.0.0.1:5432/hello-node"
-});
+const dbUrl = process.env.POSTGRES_URL ?? "postgres://postgres:postgres@127.0.0.1:5432/hello-node";
+
+const pool = new Pool({ connectionString: dbUrl });
 
 async function main(): Promise<void> {
     try {
+        // 1. CREATE
         const insertResult = await pool.query<User>(
             `INSERT INTO users (name, email, age)
              VALUES ($1, $2, $3)
              RETURNING id, name, email, age`,
-            ["Sample User", `sample-${randomUUID()}@example.com`, 30]
+            ["Sample User", `sample-${randomUUID()}@example.com`, 30],
         );
         const user = insertResult.rows[0];
         if (!user) {
@@ -28,12 +27,13 @@ async function main(): Promise<void> {
         }
         console.log("Created:", user);
 
+        // 2. UPDATE
         const updateResult = await pool.query<User>(
             `UPDATE users
              SET age = $1
              WHERE id = $2
              RETURNING id, name, email, age`,
-            [31, user.id]
+            [31, user.id],
         );
         const updatedUser = updateResult.rows[0];
         if (!updatedUser) {
@@ -41,10 +41,8 @@ async function main(): Promise<void> {
         }
         console.log("Updated:", updatedUser);
 
-        const deleteResult = await pool.query(
-            "DELETE FROM users WHERE id = $1",
-            [user.id]
-        );
+        // 3. DELETE
+        const deleteResult = await pool.query("DELETE FROM users WHERE id = $1", [user.id]);
         if (deleteResult.rowCount !== 1) {
             throw new Error("The inserted user could not be found for deletion.");
         }
